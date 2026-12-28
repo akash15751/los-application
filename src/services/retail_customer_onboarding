@@ -1,0 +1,11 @@
+import { getRetailLead, getRetailLeads } from './retail_lead_management';
+
+export async function getRetailCustomerOnboardingLeads() {
+  const result = await getRetailLeads({ page: 0, size: 1000 });
+  return result.items;
+}
+
+export async function getRetailCustomerOnboardingLead(leadId) {
+  const result = await getRetailLead(leadId);
+  return result?.lead ?? result;
+}
